@@ -1,0 +1,42 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+# Xcode
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/FlutterPluginRegistrant/* 
+ios/Runner.xcworkspace
+ios/Pods/
+ios/Podfile.lock
+ios/Runner.xcodeproj/project.xcworkspace/
+ios/Runner.xcodeproj/xcuserdata/
+
+# Android
+.android/
+app/debug/
+app/profile/
+app/release/
+app/build/
+*.iml
+*.hprof
+
+# Web
+web/.dart_tool/
+web/FlutterWebDebug.log
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Other files
+*.log
+*.lock
+*.tmp
+*.tmp/
+*.DS_Store
+
+# Generated files
+gen/
