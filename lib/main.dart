@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 
@@ -174,24 +181,80 @@ class ResponsiveScaffold extends StatelessWidget {
   }
 }
 
-
 // Home Page
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const ResponsiveScaffold(
+    return ResponsiveScaffold(
       body: Center(
         child: Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Text(
-            'Welcome to the Bird Gallery!',
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'Welcome to the Bird Gallery!',
+                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              // Affichage des données de Firestore
+              Expanded(
+                child: BirdsList(),
+              ),
+            ],
           ),
         ),
       ),
+    );
+  }
+}
+
+// Widget pour récupérer et afficher les noms des oiseaux
+class BirdsList extends StatefulWidget {
+  const BirdsList({super.key});
+
+  @override
+  _BirdsListState createState() => _BirdsListState();
+}
+
+class _BirdsListState extends State<BirdsList> {
+  // Liste pour stocker les noms des oiseaux récupérés de Firestore
+  List<String> birdNames = [];
+
+  @override
+  void initState() {
+    super.initState();
+    getBirdsData();
+  }
+
+  Future<void> getBirdsData() async {
+    // Accéder à la collection "birds" dans Firestore
+    CollectionReference birdsCollection = FirebaseFirestore.instance.collection('Birds');
+
+    // Récupérer tous les documents de la collection
+    QuerySnapshot querySnapshot = await birdsCollection.get();
+
+    // Extraire les noms d'oiseaux et les ajouter à la liste `birdNames`
+    List<String> names = querySnapshot.docs.map((doc) => doc['name'] as String).toList();
+
+    // Mettre à jour l'état pour afficher les noms d'oiseaux
+    setState(() {
+      birdNames = names;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: birdNames.length,
+      itemBuilder: (context, index) {
+        return ListTile(
+          title: Text(birdNames[index]),
+        );
+      },
     );
   }
 }

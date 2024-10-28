@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "202112795597",
+    "project_id": "flutterproject-413b7",
+    "storage_bucket": "flutterproject-413b7.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:202112795597:android:1c29a8fef25b0a760bfa84",
+        "android_client_info": {
+          "package_name": "com.example.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9Rzj6AM0UkCwafOivwDnh2S2UCJsnO0E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
