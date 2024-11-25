@@ -35,7 +35,7 @@ class _GalleryPageState extends State<GalleryPage> {
         return;
       }
 
-      var subCollections = ['Corvidés et Étourneaux', 'Oiseaux Aquatiques', 'Oiseaux de Proie', 'Petits Passereaux', 'Pics et Autres Espèces Particulières', 'Pigeon et Tourterelles'];
+      var subCollections = ['Corvidés et étourneaux', 'Oiseaux Aquatiques', 'Oiseaux de Proie', 'Petits Passereaux', 'Pics et Autres Espèces Particulières', 'Pigeon et Tourterelles'];
 
       List<Map<String, String>> categories = [];
 
