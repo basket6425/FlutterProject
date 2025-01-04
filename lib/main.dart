@@ -9,6 +9,7 @@ import 'pages/events_page.dart';
 import 'pages/photographer_page.dart' as photographer;
 import 'pages/quiz_page.dart';
 import 'pages/contact_page.dart';
+import 'pages/capture_photo_page.dart';
 
 
 void main() async {
@@ -36,9 +37,9 @@ class MyApp extends StatelessWidget {
         '/events': (context) => const EventsPage(),
         '/photographer': (context) => const photographer.PhotographerPage(),
         '/quiz': (context) => const QuizPage(),
+        '/capturePhoto': (context) => const CapturePhotoPage(),
         '/contact': (context) => const ContactPage(),
       },
     );
   }
 }
-

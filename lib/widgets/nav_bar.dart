@@ -59,6 +59,17 @@ List<Widget> buildNavBarActions(BuildContext context) {
     ),
     Expanded(
       child: TextButton(
+        onPressed: () => Navigator.pushReplacementNamed(context, '/capturePhoto'),
+        child: const Center(
+          child: Text(
+            'Capture',
+            style: TextStyle(color: Colors.white, fontSize: 18),
+          ),
+        ),
+      ),
+    ),
+    Expanded(
+      child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/contact'),
         child: const Center(
           child: Text(
@@ -99,6 +110,10 @@ Drawer buildDrawer(BuildContext context) {
         ListTile(
           title: const Text('Quizz'),
           onTap: () => Navigator.pushReplacementNamed(context, '/quiz'),
+        ),
+        ListTile(
+          title: const Text('Capture'),
+          onTap: () => Navigator.pushReplacementNamed(context, '/capturePhoto'),
         ),
         ListTile(
           title: const Text('Contact'),
