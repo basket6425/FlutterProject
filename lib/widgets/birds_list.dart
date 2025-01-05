@@ -35,7 +35,6 @@ class BirdsListState extends State<BirdsList> {
         isLoading = false;
       });
     } catch (e) {
-      print("Error fetching birds data: $e");
       setState(() {
         isLoading = false;
       });

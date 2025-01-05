@@ -8,6 +8,7 @@ class GalleryPage extends StatefulWidget {
   const GalleryPage({super.key});
 
   @override
+  // ignore: library_private_types_in_public_api
   _GalleryPageState createState() => _GalleryPageState();
 }
 
@@ -28,7 +29,6 @@ class _GalleryPageState extends State<GalleryPage> {
       DocumentSnapshot birdDocument = await birdsCollection.doc('qX5cDU4LIX8oq3uSR89e').get();
 
       if (!birdDocument.exists) {
-        print("Le document spécifié n'existe pas.");
         setState(() {
           isLoading = false;
         });
@@ -52,9 +52,7 @@ class _GalleryPageState extends State<GalleryPage> {
             'name': categoryName,
             'image': representativeImage.toString(),
           });
-        } else {
-          print('La sous-collection $categoryName est vide.');
-        }
+        } 
       }
 
       setState(() {
@@ -62,13 +60,7 @@ class _GalleryPageState extends State<GalleryPage> {
         isLoading = false;
       });
 
-      if (birdCategories.isEmpty) {
-        print("Aucune catégorie trouvée. Vérifiez la structure de la base de données.");
-      } else {
-        print("Catégories récupérées : $birdCategories");
-      }
     } catch (e) {
-      print("Erreur lors de la récupération des catégories d'oiseaux : $e");
       setState(() {
         isLoading = false;
       });

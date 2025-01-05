@@ -7,9 +7,10 @@ import 'package:permission_handler/permission_handler.dart';
 import '../widgets/responsive_scaffold.dart';
 
 class CapturePhotoPage extends StatefulWidget {
-  const CapturePhotoPage({Key? key}) : super(key: key);
+  const CapturePhotoPage({super.key});
 
   @override
+  // ignore: library_private_types_in_public_api
   _CapturePhotoPageState createState() => _CapturePhotoPageState();
 }
 
@@ -22,8 +23,8 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
   bool _isInitialized = false;
 
   // Galerie de photos
-  List<String> _capturedImages = [];
-  ScrollController _scrollController = ScrollController();
+  final List<String> _capturedImages = [];
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {

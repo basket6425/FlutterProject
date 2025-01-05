@@ -6,6 +6,7 @@ class EventsPage extends StatefulWidget {
   const EventsPage({super.key});
 
   @override
+  // ignore: library_private_types_in_public_api
   _EventsPageState createState() => _EventsPageState();
 }
 

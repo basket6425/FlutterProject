@@ -9,6 +9,7 @@ class BirdCategoryDetailPage extends StatefulWidget {
   const BirdCategoryDetailPage({super.key, required this.categoryName});
 
   @override
+  // ignore: library_private_types_in_public_api
   _BirdCategoryDetailPageState createState() => _BirdCategoryDetailPageState();
 }
 
@@ -91,8 +92,8 @@ return ResponsiveScaffold(
             const SizedBox(width: 5),
             Text(
               widget.categoryName,
-              style: const TextStyle(
-                fontSize: 20,
+              style: TextStyle(
+                fontSize: screenWidth < 600 ? 16 : 20,
                 fontWeight: FontWeight.bold,
                 color: Color.fromARGB(255, 0, 0, 0), 
               ),

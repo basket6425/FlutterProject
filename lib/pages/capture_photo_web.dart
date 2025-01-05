@@ -1,14 +1,16 @@
 // capture_photo_web.dart
 import 'package:flutter/material.dart';
+// ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 import 'dart:ui_web' as ui if (dart.library.html) 'dart:ui_web';
 
 import '../widgets/responsive_scaffold.dart';
 
 class CapturePhotoPage extends StatefulWidget {
-  const CapturePhotoPage({Key? key}) : super(key: key);
+  const CapturePhotoPage({super.key});
 
   @override
+  // ignore: library_private_types_in_public_api
   _CapturePhotoPageState createState() => _CapturePhotoPageState();
 }
 
@@ -19,8 +21,8 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
   html.MediaStream? _localStream;
 
   // Galerie
-  List<String> _capturedImages = [];
-  ScrollController _scrollController = ScrollController();
+  final List<String> _capturedImages = [];
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {

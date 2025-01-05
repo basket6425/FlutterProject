@@ -7,6 +7,7 @@ class QuizPage extends StatefulWidget {
   const QuizPage({super.key});
 
   @override
+  // ignore: library_private_types_in_public_api
   _QuizPageState createState() => _QuizPageState();
 }
 
@@ -34,7 +35,6 @@ class _QuizPageState extends State<QuizPage> {
           await birdsCollection.doc('qX5cDU4LIX8oq3uSR89e').get();
 
       if (!birdDocument.exists) {
-        print("Le document spécifié n'existe pas.");
         setState(() {
           isLoading = false;
         });
@@ -111,10 +111,10 @@ class _QuizPageState extends State<QuizPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Text(
+                      Text(
                         "Quel est le nom de cet oiseau ?",
                         style: TextStyle(
-                          fontSize: 24,
+                          fontSize: MediaQuery.of(context).size.width < 600 ? 20 : 22,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
