@@ -8,7 +8,7 @@ class PhotographerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ResponsiveScaffold(
       body: Container(
-        color: Colors.grey[900], // Couleur de fond
+        color: Colors.grey[800],
         padding: const EdgeInsets.all(20.0),
         child: Center(
           child: SingleChildScrollView(
@@ -34,7 +34,7 @@ class PhotographerPage extends StatelessWidget {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),
                               child: Image.asset(
-                                'images/photographe.jpg',
+                                'assets/images/photographe.jpg',
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -69,7 +69,7 @@ class PhotographerPage extends StatelessWidget {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10),
                             child: Image.asset(
-                              'images/photographe.jpg',
+                              'assets/images/photographe.jpg',
                               fit: BoxFit.cover,
                               height: 200, // Réduction de la hauteur pour petits écrans
                             ),

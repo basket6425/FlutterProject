@@ -65,7 +65,7 @@ class BirdsListState extends State<BirdsList> {
           child: Column(
             children: [
               bird['imagePath'].isNotEmpty
-                  ? Image.network(
+                  ? Image.asset(
                       bird['imagePath'],
                       height: 120,
                       width: double.infinity,

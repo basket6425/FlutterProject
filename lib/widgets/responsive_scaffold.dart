@@ -16,7 +16,7 @@ class ResponsiveScaffold extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: isMobile || isTablet,
-            backgroundColor: const Color.fromARGB(255, 122, 137, 116),
+            backgroundColor: const Color.fromARGB(255, 190, 175, 30),
             actions: (isMobile || isTablet) ? null : buildNavBarActions(context),
           ),
           drawer: (isMobile || isTablet) ? buildDrawer(context) : null,

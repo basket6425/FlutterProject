@@ -109,6 +109,17 @@ class _EventsPageState extends State<EventsPage> {
     },
   ];
 
+  int determineCrossAxisCount(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    if (width < 600) {
+      return 1;
+    } else if (width < 900) {
+      return 2;
+    } else {
+      return 3;
+    }
+}
+
   @override
   Widget build(BuildContext context) {
     return ResponsiveScaffold(
@@ -116,7 +127,7 @@ class _EventsPageState extends State<EventsPage> {
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
           child: StaggeredGrid.count(
-            crossAxisCount: 2, 
+            crossAxisCount: determineCrossAxisCount(context), 
             mainAxisSpacing: 16,
             crossAxisSpacing: 16,
             children: events.map((event) {
@@ -160,7 +171,7 @@ class EventCard extends StatelessWidget {
               topLeft: Radius.circular(16.0),
               topRight: Radius.circular(16.0),
             ),
-            child: Image.network(
+            child: Image.asset(
               imageUrl,
               height: 150,
               width: double.infinity,

@@ -43,7 +43,6 @@ class _BirdCategoryDetailPageState extends State<BirdCategoryDetailPage> {
         isLoading = false;
       });
     } catch (e) {
-      print("Erreur lors de la récupération des oiseaux de la catégorie ${widget.categoryName} : $e");
       setState(() {
         isLoading = false;
       });
@@ -74,26 +73,55 @@ class _BirdCategoryDetailPageState extends State<BirdCategoryDetailPage> {
       crossAxisCount = 3; // Taille grand écran : 3 éléments par ligne
     }
 
-    return ResponsiveScaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: GridView.builder(
-          itemCount: birdsList.length,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 1,
-          ),
-          itemBuilder: (context, index) {
-            var bird = birdsList[index];
-            return BirdWidget(
-              name: bird['name']!,
-              image: bird['image']!,
-            );
-          },
+return ResponsiveScaffold(
+  body: Container(
+    color: Color.fromARGB(255, 255, 255, 255),
+    padding: const EdgeInsets.all(5.0),
+    child: Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+            const SizedBox(width: 5),
+            Text(
+              widget.categoryName,
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 0, 0, 0), 
+              ),
+            ),
+          ],
         ),
-      ),
-    );
-  }
-}
+        const SizedBox(height: 5),
+        // Affichage des oiseaux
+        Expanded(
+          child: GridView.builder(
+            itemCount: birdsList.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: crossAxisCount,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              childAspectRatio: 1,
+            ),
+            itemBuilder: (context, index) {
+              var bird = birdsList[index];
+              return BirdWidget(
+                name: bird['name']!,
+                image: bird['image']!,
+              );
+            },
+          ),
+        ),
+      ],
+    ),
+  ),
+);
+ }
+ }

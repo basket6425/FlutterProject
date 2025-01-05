@@ -87,9 +87,16 @@ Drawer buildDrawer(BuildContext context) {
     child: ListView(
       padding: EdgeInsets.zero,
       children: [
-        const DrawerHeader(
-          decoration: BoxDecoration(color: Color.fromARGB(255, 122, 137, 116)),
-          child: Text('Bird Gallery', style: TextStyle(color: Colors.white)),
+        DrawerHeader(
+          decoration: BoxDecoration(
+             image: DecorationImage(
+               image: AssetImage('assets/images/oiseau1.webp'),
+               fit: BoxFit.cover,
+             ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+          ),
         ),
         ListTile(
           title: const Text('Accueil'),

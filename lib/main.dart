@@ -9,8 +9,7 @@ import 'pages/events_page.dart';
 import 'pages/photographer_page.dart' as photographer;
 import 'pages/quiz_page.dart';
 import 'pages/contact_page.dart';
-import 'pages/capture_photo_page.dart';
-
+import 'pages/capture_photo_interface.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,10 +29,11 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.grey,
       ),
+      debugShowCheckedModeBanner: false,
       initialRoute: '/',
       routes: {
         '/': (context) => const HomePage(),
-        '/gallery': (context) => const gallery.GalleryPage(), 
+        '/gallery': (context) => const gallery.GalleryPage(),
         '/events': (context) => const EventsPage(),
         '/photographer': (context) => const photographer.PhotographerPage(),
         '/quiz': (context) => const QuizPage(),

@@ -56,7 +56,6 @@ class _QuizPageState extends State<QuizPage> {
       QuerySnapshot birdDocsSnapshot = await subCollection.get();
 
       if (birdDocsSnapshot.docs.isEmpty) {
-        print("La sous-collection $randomCategory est vide.");
         setState(() {
           isLoading = false;
         });
@@ -79,7 +78,6 @@ class _QuizPageState extends State<QuizPage> {
         _answerController.clear();
       });
     } catch (e) {
-      print("Erreur lors de la récupération des données de l'oiseau : $e");
       setState(() {
         isLoading = false;
       });
@@ -134,7 +132,7 @@ class _QuizPageState extends State<QuizPage> {
                                       300,
                                     );
 
-                                    return Image.network(
+                                    return Image.asset(
                                       birdImage,
                                       fit: BoxFit.cover,
                                       width: imageSize,
@@ -177,8 +175,12 @@ class _QuizPageState extends State<QuizPage> {
                       const SizedBox(height: 20),
                       ElevatedButton(
                         onPressed: checkAnswer,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color.fromARGB(255, 97, 133, 83),
+                          foregroundColor: Colors.white,
+                        ),
                         child: const Text("Valider la réponse"),
-                      ),
+                    ),
                       if (isAnswered)
                         Padding(
                           padding: const EdgeInsets.only(top: 20),

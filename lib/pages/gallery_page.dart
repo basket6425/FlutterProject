@@ -23,7 +23,7 @@ class _GalleryPageState extends State<GalleryPage> {
 
   Future<void> getBirdCategories() async {
     try {
-      // Accéder à la collection 'Birds'
+      // Accède à la collection Birds
       CollectionReference birdsCollection = FirebaseFirestore.instance.collection('Birds');
       DocumentSnapshot birdDocument = await birdsCollection.doc('qX5cDU4LIX8oq3uSR89e').get();
 
@@ -39,7 +39,7 @@ class _GalleryPageState extends State<GalleryPage> {
 
       List<Map<String, String>> categories = [];
 
-      // Parcourt chaque sous-collection pour récupérer le premier oiseau
+      // Parcours chaque sous-collection pour récupérer le premier oiseau
       for (String categoryName in subCollections) {
         CollectionReference subCollection = birdsCollection.doc('qX5cDU4LIX8oq3uSR89e').collection(categoryName);
         QuerySnapshot birdDocsSnapshot = await subCollection.limit(1).get(); // limite à 1 pour récupérer la première image

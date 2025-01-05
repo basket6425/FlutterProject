@@ -22,7 +22,6 @@ class ContactPage extends StatelessWidget {
           child: SingleChildScrollView(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                // Vérification de la taille de l'écran
                 if (constraints.maxWidth > 600) {
                   // Grand écran (tablettes et ordinateurs)
                   return Row(

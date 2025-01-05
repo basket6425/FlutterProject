@@ -15,7 +15,7 @@ class BirdWidget extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.0),
-          color: Colors.grey[300],
+          color: Color.fromARGB(255, 190, 175, 30),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -23,7 +23,7 @@ class BirdWidget extends StatelessWidget {
             Expanded(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10.0),
-                child: Image.network(
+                child: Image.asset(
                   image,
                   fit: BoxFit.cover,
                   width: double.infinity,

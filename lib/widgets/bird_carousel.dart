@@ -20,7 +20,7 @@ class _BirdCarouselState extends State<BirdCarousel> {
     super.initState();
     getBirdImages();
     // Auto slide
-    Timer.periodic(const Duration(seconds: 5), (Timer timer) {
+    Timer.periodic(const Duration(seconds: 4), (Timer timer) {
       if (_pageController.hasClients) {
         int nextPage = (_pageController.page!.toInt() + 1) % birdImages.length;
         _pageController.animateToPage(
@@ -61,7 +61,6 @@ Future<void> getBirdImages() async {
       isLoading = false;
     });
   } catch (e) {
-    print("Erreur lors de la récupération des images d'oiseaux : $e");
     setState(() {
       isLoading = false;
     });
@@ -78,8 +77,12 @@ Future<void> getBirdImages() async {
       return const Center(child: Text("Aucune image trouvée dans la base de données."));
     }
 
-    final double screenHeight = MediaQuery.of(context).size.height;
-    final double containerHeight = screenHeight * 0.7;
+      final double screenWidth = MediaQuery.of(context).size.width;
+  final double screenHeight = MediaQuery.of(context).size.height;
+
+      final double containerHeight = screenWidth < 600
+      ? screenHeight * 0.6 // Téléphone
+      : screenHeight * 0.7; // Grand écran
 
     return Column(
       children: [
@@ -97,7 +100,7 @@ Future<void> getBirdImages() async {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10.0),
-                  child: Image.network(
+                  child: Image.asset(
                     birdImages[index],
                     fit: BoxFit.cover,
                     width: double.infinity,
