@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="flutter_project API docs, for the Dart programming language.">
+  <title>flutter_project - Dart API docs</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static-assets/github.css?v1">
+  <link rel="stylesheet" href="static-assets/styles.css?v1">
+  <link rel="icon" href="static-assets/favicon.png?v1">
+
+  
+</head>
+
+
+<body data-base-href="" data-using-base-href="false" class="light-theme">
+
+<div id="overlay-under-drawer"></div>
+
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li class="self-crumb">flutter_project package</li>
+  </ol>
+  <div class="self-name">flutter_project</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <div class="toggle" id="theme-button" title="Toggle brightness">
+    <label for="theme">
+      <input type="checkbox" id="theme" value="light-theme">
+      <span id="dark-theme-button" class="material-symbols-outlined">
+        dark_mode
+      </span>
+      <span id="light-theme-button" class="material-symbols-outlined">
+        light_mode
+      </span>
+    </label>
+  </div>
+</header>
+<main>
+
+  <div id="dartdoc-main-content" class="main-content">
+      
+<section class="desc markdown">
+  <h1 id="flutter-project">Flutter Project</h1>
+<h2 id="description">Description</h2>
+<p><strong>Flutter Project</strong> est une application Flutter qui permet d'explorer le monde des oiseaux à travers différentes fonctionnalités :</p>
+<ul>
+<li><strong>Galerie photo</strong> pour visualiser des images d'oiseaux.</li>
+<li><strong>Événements</strong> liés à la photographie et à la faune.</li>
+<li><strong>Quiz interactif</strong> pour apprendre à reconnaître les oiseaux.</li>
+<li><strong>Capture photo</strong> utilisant la caméra de l'appareil.</li>
+<li><strong>Version web déployée</strong> accessible depuis un serveur Apache.
+Le but étant de prendre connaissance du fonctionnement de Flutter et de son déploiement multi-plateforme.</li>
+</ul>
+<hr>
+<h2 id="fonctionnalits">Fonctionnalités</h2>
+<ul>
+<li><strong>Navigation fluide :</strong> Grâce à une barre de navigation réactive.</li>
+<li><strong>Capture photo :</strong> Prise de photo avec l'aperçu de la caméra, supportée sur Android et Web.</li>
+<li><strong>Version web accessible :</strong> Déployée sur un serveur Apache avec une adresse IP publique.</li>
+<li><strong>Galerie d'images capturées :</strong> Slider horizontal pour visualiser les photos prises.</li>
+</ul>
+<hr>
+<h2 id="installation">Installation</h2>
+<h3 id="prrequis">Prérequis</h3>
+<ol>
+<li><a href="https://flutter.dev/docs/get-started/install">Flutter SDK</a></li>
+<li>Android Studio ou Visual Studio Code (avec extensions Flutter/Dart).</li>
+<li>Un émulateur ou un appareil Android/iOS.</li>
+<li>Un serveur Apache (pour déployer la version web si nécessaire).</li>
+</ol>
+<h3 id="tapes-dinstallation">Étapes d'installation</h3>
+<ol>
+<li>
+<p>Clonez ce dépôt :</p>
+<pre class="language-bash"><code class="language-bash">git clone https://gitlab-etu.ing.he-arc.ch/isc/2024-25/niveau-3/3282-projet-p3-sa-il/262/flutter_project.git
+cd PrettyLittleBirds
+</code></pre>
+</li>
+<li>
+<p>Installez les dépendances Flutter :</p>
+<pre class="language-bash"><code class="language-bash">flutter pub get
+</code></pre>
+</li>
+<li>
+<p>Pour exécuter l'application sur Android/iOS :</p>
+<pre class="language-bash"><code class="language-bash">flutter run
+</code></pre>
+</li>
+<li>
+<p>Pour exécuter l'application dans un navigateur :</p>
+<pre class="language-bash"><code class="language-bash">flutter run -d chrome
+</code></pre>
+</li>
+<li>
+<p>Pour générer la version web :</p>
+<pre class="language-bash"><code class="language-bash">flutter build web
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2 id="dploiement-web">Déploiement Web</h2>
+<p>La version web de l'application a été déployée sur un serveur Apache et est accessible à l'adresse suivante :</p>
+<pre class="language-dart"><code>http://157.26.64.171
+</code></pre>
+<h3 id="configuration-du-serveur-apache">Configuration du serveur Apache</h3>
+<p>Assurez-vous que les fichiers générés par Flutter (dans <code>build/web</code>) ont été copiés dans le dossier racine d'Apache (<code>/var/www/html</code>).</p>
+<p>Ajoutez ces lignes dans votre configuration Apache (par exemple, <code>apache2.conf</code> ou un fichier <code>.htaccess</code>) :</p>
+<pre class="language-apache"><code class="language-apache">&lt;Directory /var/www/html&gt;
+    Options Indexes FollowSymLinks
+    AllowOverride All
+    Require all granted
+&lt;/Directory&gt;
+
+&lt;IfModule mod_rewrite.c&gt;
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ /index.html [L]
+&lt;/IfModule&gt;
+</code></pre>
+<hr>
+<h2 id="structure-du-projet">Structure du projet</h2>
+<ul>
+<li><code>lib/</code>: Contient le code source principal.
+<ul>
+<li><code>pages/</code>: Pages principales comme <code>gallery</code>, <code>events</code>, et <code>capture_photo</code>.</li>
+<li><code>widgets/</code>: Composants réutilisables comme <code>responsive_scaffold</code>.</li>
+</ul>
+</li>
+<li><code>assets/</code>: Images et ressources statiques.</li>
+<li><code>doc/api</code> : Documentation généré automatiquement à l'aide de Dart Doc.</li>
+<li><code>build/</code>: Fichiers générés pour le déploiement (web, APK, etc.).</li>
+</ul>
+<hr>
+<h2 id="fonctionnalits-futures">Fonctionnalités futures</h2>
+<ul>
+<li><strong>Sauvegarde des photos capturées.</strong></li>
+<li><strong>Améliorations des performances pour les appareils mobiles.</strong></li>
+<li><strong>Intégration avec des bases de données pour des quiz dynamiques.</strong></li>
+</ul>
+<hr>
+<h2 id="auteur">Auteur</h2>
+<p><strong>Julien Annen</strong></p>
+<hr>
+<h2 id="licence">Licence</h2>
+<p>Ce projet a été réalisé dans le cadre du projet P3 à l'He-Arc.
+Tous droits réservés</p>
+<hr>
+<pre class="language-dart"><code></code></pre>
+</section>
+
+
+      <section class="summary">
+          <h2>Libraries</h2>
+        <dl>
+          <dt id="firebase_options">
+  <span class="name"><a href="firebase_options/firebase_options-library.html">firebase_options</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="main">
+  <span class="name"><a href="main/main-library.html">main</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="capture_photo_interface">
+  <span class="name"><a href="pages_capture_photo_interface/pages_capture_photo_interface-library.html">pages\capture_photo_interface</a></span> 
+
+</dt>
+<dd>Interface pour la gestion de la capture de photo.
+</dd>
+
+          <dt id="capture_photo_mobile">
+  <span class="name"><a href="pages_capture_photo_mobile/pages_capture_photo_mobile-library.html">pages\capture_photo_mobile</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="capture_photo_web">
+  <span class="name"><a href="pages_capture_photo_web/pages_capture_photo_web-library.html">pages\capture_photo_web</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="contact_page">
+  <span class="name"><a href="pages_contact_page/pages_contact_page-library.html">pages\contact_page</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="events_page">
+  <span class="name"><a href="pages_events_page/pages_events_page-library.html">pages\events_page</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="gallery_page">
+  <span class="name"><a href="pages_gallery_page/pages_gallery_page-library.html">pages\gallery_page</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="home_page">
+  <span class="name"><a href="pages_home_page/pages_home_page-library.html">pages\home_page</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="photographer_page">
+  <span class="name"><a href="pages_photographer_page/pages_photographer_page-library.html">pages\photographer_page</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="quiz_page">
+  <span class="name"><a href="pages_quiz_page/pages_quiz_page-library.html">pages\quiz_page</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="bird_carousel">
+  <span class="name"><a href="widgets_bird_carousel/widgets_bird_carousel-library.html">widgets\bird_carousel</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="bird_category_detail_page">
+  <span class="name"><a href="widgets_bird_category_detail_page/widgets_bird_category_detail_page-library.html">widgets\bird_category_detail_page</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="bird_category_widget">
+  <span class="name"><a href="widgets_bird_category_widget/widgets_bird_category_widget-library.html">widgets\bird_category_widget</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="bird_widget">
+  <span class="name"><a href="widgets_bird_widget/widgets_bird_widget-library.html">widgets\bird_widget</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="birds_list">
+  <span class="name"><a href="widgets_birds_list/widgets_birds_list-library.html">widgets\birds_list</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="nav_bar">
+  <span class="name"><a href="widgets_nav_bar/widgets_nav_bar-library.html">widgets\nav_bar</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+          <dt id="responsive_scaffold">
+  <span class="name"><a href="widgets_responsive_scaffold/widgets_responsive_scaffold-library.html">widgets\responsive_scaffold</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+        </dl>
+      </section>
+
+  </div> <!-- /.main-content -->
+
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li class="self-crumb">flutter_project package</li>
+</ol>
+
+
+    <h5 class="hidden-xs"><span class="package-name">flutter_project</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="firebase_options/firebase_options-library.html">firebase_options</a></li>
+      <li><a href="main/main-library.html">main</a></li>
+      <li><a href="pages_capture_photo_interface/pages_capture_photo_interface-library.html">pages\capture_photo_interface</a></li>
+      <li><a href="pages_capture_photo_mobile/pages_capture_photo_mobile-library.html">pages\capture_photo_mobile</a></li>
+      <li><a href="pages_capture_photo_web/pages_capture_photo_web-library.html">pages\capture_photo_web</a></li>
+      <li><a href="pages_contact_page/pages_contact_page-library.html">pages\contact_page</a></li>
+      <li><a href="pages_events_page/pages_events_page-library.html">pages\events_page</a></li>
+      <li><a href="pages_gallery_page/pages_gallery_page-library.html">pages\gallery_page</a></li>
+      <li><a href="pages_home_page/pages_home_page-library.html">pages\home_page</a></li>
+      <li><a href="pages_photographer_page/pages_photographer_page-library.html">pages\photographer_page</a></li>
+      <li><a href="pages_quiz_page/pages_quiz_page-library.html">pages\quiz_page</a></li>
+      <li><a href="widgets_bird_carousel/widgets_bird_carousel-library.html">widgets\bird_carousel</a></li>
+      <li><a href="widgets_bird_category_detail_page/widgets_bird_category_detail_page-library.html">widgets\bird_category_detail_page</a></li>
+      <li><a href="widgets_bird_category_widget/widgets_bird_category_widget-library.html">widgets\bird_category_widget</a></li>
+      <li><a href="widgets_bird_widget/widgets_bird_widget-library.html">widgets\bird_widget</a></li>
+      <li><a href="widgets_birds_list/widgets_birds_list-library.html">widgets\birds_list</a></li>
+      <li><a href="widgets_nav_bar/widgets_nav_bar-library.html">widgets\nav_bar</a></li>
+      <li><a href="widgets_responsive_scaffold/widgets_responsive_scaffold-library.html">widgets\responsive_scaffold</a></li>
+</ol>
+
+  </div>
+
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div>
+
+</main>
+
+<footer>
+  <span class="no-break">
+    flutter_project
+      1.0.0+1
+  </span>
+
+  
+</footer>
+
+
+
+<script src="static-assets/highlight.pack.js?v1"></script>
+<script src="static-assets/docs.dart.js"></script>
+
+
+
+</body>
+
+</html>
+

@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
+/// Génère une liste de boutons pour la barre de navigation principale.
+///
+/// Chaque bouton redirige l'utilisateur vers une page spécifique de l'application.
+///
+/// - [context] : Le contexte actuel de l'application.
+/// - Retourne une liste de widgets (boutons de navigation).
 List<Widget> buildNavBarActions(BuildContext context) {
   return [
+    // Bouton pour la page d'accueil
     Expanded(
       child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/'),
@@ -13,6 +20,7 @@ List<Widget> buildNavBarActions(BuildContext context) {
         ),
       ),
     ),
+    // Bouton pour la galerie de photos
     Expanded(
       child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/gallery'),
@@ -24,6 +32,7 @@ List<Widget> buildNavBarActions(BuildContext context) {
         ),
       ),
     ),
+    // Bouton pour les événements
     Expanded(
       child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/events'),
@@ -35,6 +44,7 @@ List<Widget> buildNavBarActions(BuildContext context) {
         ),
       ),
     ),
+    // Bouton pour la page du photographe
     Expanded(
       child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/photographer'),
@@ -46,6 +56,7 @@ List<Widget> buildNavBarActions(BuildContext context) {
         ),
       ),
     ),
+    // Bouton pour le quiz
     Expanded(
       child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/quiz'),
@@ -57,6 +68,7 @@ List<Widget> buildNavBarActions(BuildContext context) {
         ),
       ),
     ),
+    // Bouton pour la capture photo
     Expanded(
       child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/capturePhoto'),
@@ -68,6 +80,7 @@ List<Widget> buildNavBarActions(BuildContext context) {
         ),
       ),
     ),
+    // Bouton pour la page de contact
     Expanded(
       child: TextButton(
         onPressed: () => Navigator.pushReplacementNamed(context, '/contact'),
@@ -82,22 +95,28 @@ List<Widget> buildNavBarActions(BuildContext context) {
   ];
 }
 
+/// Génère un tiroir de navigation pour la navigation latérale.
+///
+/// - [context] : Le contexte actuel de l'application.
+/// - Retourne un widget [Drawer] contenant des options de navigation.
 Drawer buildDrawer(BuildContext context) {
   return Drawer(
     child: ListView(
       padding: EdgeInsets.zero,
       children: [
+        // En-tête du menu
         DrawerHeader(
           decoration: BoxDecoration(
-             image: DecorationImage(
-               image: AssetImage('assets/images/oiseau1.webp'),
-               fit: BoxFit.cover,
-             ),
+            image: DecorationImage(
+              image: AssetImage('assets/images/oiseau1.webp'),
+              fit: BoxFit.cover,
+            ),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
           ),
         ),
+        // Liste des éléments du menu
         ListTile(
           title: const Text('Accueil'),
           onTap: () => Navigator.pushReplacementNamed(context, '/'),

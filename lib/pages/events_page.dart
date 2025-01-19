@@ -2,7 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import '../widgets/responsive_scaffold.dart';
 
+/// Page affichant une liste d'événements liés aux oiseaux.
+///
+/// Les événements incluent des activités comme des conférences, des ateliers,
+/// des sorties d'observation et bien plus. Chaque événement est présenté sous
+/// forme de carte grâce à la classe [EventCard].
 class EventsPage extends StatefulWidget {
+  /// Constructeur par défaut de [EventsPage].
   const EventsPage({super.key});
 
   @override
@@ -10,7 +16,12 @@ class EventsPage extends StatefulWidget {
   _EventsPageState createState() => _EventsPageState();
 }
 
+/// État associé à [EventsPage].
+///
+/// Cet état gère l'affichage des événements dans une grille responsive.
+/// Les événements sont définis localement sous forme de liste statique.
 class _EventsPageState extends State<EventsPage> {
+  /// Liste des événements avec leurs titres, descriptions et images.
   final List<Map<String, String>> events = [
     {
       "title": "Conférence sur la préservation des oiseaux",
@@ -110,6 +121,13 @@ class _EventsPageState extends State<EventsPage> {
     },
   ];
 
+  /// Détermine le nombre de colonnes à afficher dans la grille d'événements.
+  ///
+  /// Le nombre de colonnes est ajusté dynamiquement en fonction de la largeur
+  /// de l'écran :
+  /// - 1 colonne pour les petits écrans (< 600 px),
+  /// - 2 colonnes pour les écrans moyens (< 900 px),
+  /// - 3 colonnes pour les grands écrans (>= 900 px).
   int determineCrossAxisCount(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     if (width < 600) {
@@ -119,7 +137,7 @@ class _EventsPageState extends State<EventsPage> {
     } else {
       return 3;
     }
-}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +146,7 @@ class _EventsPageState extends State<EventsPage> {
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
           child: StaggeredGrid.count(
-            crossAxisCount: determineCrossAxisCount(context), 
+            crossAxisCount: determineCrossAxisCount(context),
             mainAxisSpacing: 16,
             crossAxisSpacing: 16,
             children: events.map((event) {
@@ -145,11 +163,21 @@ class _EventsPageState extends State<EventsPage> {
   }
 }
 
+/// Widget représentant une carte d'événement.
+///
+/// Chaque carte affiche une image, un titre et une description
+/// pour un événement donné.
 class EventCard extends StatelessWidget {
+  /// Titre de l'événement.
   final String title;
+
+  /// Description de l'événement.
   final String description;
+
+  /// Chemin local de l'image associée à l'événement.
   final String imageUrl;
 
+  /// Constructeur de [EventCard].
   const EventCard({
     super.key,
     required this.title,
@@ -179,7 +207,8 @@ class EventCard extends StatelessWidget {
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
                 return const Center(
-                    child: Icon(Icons.image_not_supported, size: 50));
+                  child: Icon(Icons.image_not_supported, size: 50),
+                );
               },
             ),
           ),

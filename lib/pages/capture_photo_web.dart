@@ -6,7 +6,12 @@ import 'dart:ui_web' as ui if (dart.library.html) 'dart:ui_web';
 
 import '../widgets/responsive_scaffold.dart';
 
+/// Page de capture de photo pour Flutter Web.
+///
+/// Cette page permet d'activer la caméra, de capturer des photos
+/// et de les afficher sous forme de liste horizontale.
 class CapturePhotoPage extends StatefulWidget {
+  /// Constructeur de la page de capture photo.
   const CapturePhotoPage({super.key});
 
   @override
@@ -14,22 +19,36 @@ class CapturePhotoPage extends StatefulWidget {
   _CapturePhotoPageState createState() => _CapturePhotoPageState();
 }
 
+/// État associé à la page [CapturePhotoPage].
+///
+/// Gère l'activation de la caméra, la capture de photos, et
+/// l'affichage des photos capturées.
 class _CapturePhotoPageState extends State<CapturePhotoPage> {
-  // Variables pour Flutter Web
+  /// Identifiant unique pour l'aperçu vidéo.
   String? _videoElementId;
+
+  /// Élément vidéo pour afficher l'aperçu de la caméra.
   html.VideoElement? _videoElement;
+
+  /// Flux de la caméra.
   html.MediaStream? _localStream;
 
-  // Galerie
+  /// Liste des photos capturées sous forme d'URLs de données.
   final List<String> _capturedImages = [];
+
+  /// Contrôleur pour la liste des photos (défilement horizontal).
   final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
-    // Par défaut, rien n'est fait, on attend l'activation
+    // La caméra n'est pas activée par défaut, l'utilisateur doit cliquer sur le bouton pour l'activer.
   }
 
+  /// Active la caméra et affiche l'aperçu vidéo.
+  ///
+  /// Enregistre un nouvel identifiant pour l'élément vidéo et configure
+  /// les contraintes pour accéder à la caméra frontale.
   Future<void> _enableCameraWeb() async {
     try {
       final newId = 'videoElement_${DateTime.now().millisecondsSinceEpoch}';
@@ -38,11 +57,13 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
         ..autoplay = true
         ..style.objectFit = 'cover';
 
+      // Enregistrement de l'élément vidéo dans le registre de vues.
       ui.platformViewRegistry.registerViewFactory(
         newId,
         (int viewId) => video,
       );
 
+      // Configuration des contraintes pour accéder à la caméra.
       final constraints = {
         'video': {'facingMode': 'user'}
       };
@@ -61,6 +82,7 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
     }
   }
 
+  /// Désactive la caméra et libère les ressources associées.
   Future<void> _disableCameraWeb() async {
     if (_localStream != null) {
       _localStream!.getTracks().forEach((track) => track.stop());
@@ -75,6 +97,10 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
     });
   }
 
+  /// Capture une photo à partir de l'aperçu vidéo.
+  ///
+  /// Utilise un élément `<canvas>` HTML pour capturer l'image
+  /// en tant qu'URL de données.
   Future<void> _capturePhotoWeb() async {
     if (_videoElement == null) return;
     final canvas = html.CanvasElement()
@@ -99,7 +125,7 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
         color: const Color.fromARGB(221, 32, 32, 32),
         child: Column(
           children: [
-            // Aperçu
+            // Aperçu vidéo.
             Expanded(
               flex: 2,
               child: Center(
@@ -108,18 +134,18 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
                   child: (_localStream != null && _videoElementId != null)
                       ? HtmlElementView(viewType: _videoElementId!)
                       : const Center(
-                      child: Text(
-                        "Caméra désactivée (web)",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
+                          child: Text(
+                            "Caméra désactivée (web)",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
                 ),
               ),
             ),
             const SizedBox(height: 10),
 
-            // Boutons
+            // Boutons pour activer/désactiver la caméra et capturer des photos.
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -132,7 +158,9 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
                     }
                   },
                   child: Text(
-                    (_localStream == null) ? "Activer la caméra" : "Désactiver la caméra",
+                    (_localStream == null)
+                        ? "Activer la caméra"
+                        : "Désactiver la caméra",
                   ),
                 ),
                 const SizedBox(width: 20),
@@ -145,7 +173,7 @@ class _CapturePhotoPageState extends State<CapturePhotoPage> {
             ),
             const SizedBox(height: 10),
 
-            // Liste de photos
+            // Liste des photos capturées.
             if (_capturedImages.isNotEmpty)
               SizedBox(
                 height: imageSize,

@@ -3,6 +3,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../widgets/responsive_scaffold.dart';
 import 'dart:math';
 
+/// Représente la page Quiz où l'utilisateur doit deviner le nom d'un oiseau
+/// affiché aléatoirement.
 class QuizPage extends StatefulWidget {
   const QuizPage({super.key});
 
@@ -11,14 +13,32 @@ class QuizPage extends StatefulWidget {
   _QuizPageState createState() => _QuizPageState();
 }
 
+/// État associé à la [QuizPage].
+/// Gère la logique pour afficher un oiseau aléatoire,
+/// vérifier les réponses et donner du feedback.
 class _QuizPageState extends State<QuizPage> {
+  /// Indique si les données de l'oiseau sont en cours de chargement.
   bool isLoading = true;
+
+  /// Nom de l'oiseau affiché.
   String birdName = '';
+
+  /// Image de l'oiseau affiché.
   String birdImage = '';
+
+  /// Réponse saisie par l'utilisateur.
   String userAnswer = '';
+
+  /// Indique si une réponse a été validée.
   bool isAnswered = false;
+
+  /// Message de feedback après validation de la réponse.
   String feedbackMessage = '';
+
+  /// Couleur du texte de feedback (vert si correct, rouge sinon).
   Color feedbackColor = Colors.white;
+
+  /// Contrôleur pour le champ de texte de la réponse utilisateur.
   final TextEditingController _answerController = TextEditingController();
 
   @override
@@ -27,6 +47,7 @@ class _QuizPageState extends State<QuizPage> {
     getRandomBird();
   }
 
+  /// Récupère un oiseau aléatoire depuis Firebase Firestore.
   Future<void> getRandomBird() async {
     try {
       CollectionReference birdsCollection =
@@ -41,6 +62,7 @@ class _QuizPageState extends State<QuizPage> {
         return;
       }
 
+      // Liste des catégories d'oiseaux.
       List<String> categories = [
         'Corvidés et étourneaux',
         'Oiseaux Aquatiques',
@@ -50,6 +72,7 @@ class _QuizPageState extends State<QuizPage> {
         'Pigeon et Tourterelles',
       ];
 
+      // Sélectionne une catégorie aléatoire.
       String randomCategory = categories[Random().nextInt(categories.length)];
       CollectionReference subCollection =
           birdsCollection.doc('qX5cDU4LIX8oq3uSR89e').collection(randomCategory);
@@ -62,6 +85,7 @@ class _QuizPageState extends State<QuizPage> {
         return;
       }
 
+      // Sélectionne un oiseau aléatoire dans la catégorie.
       var randomBirdDoc =
           birdDocsSnapshot.docs[Random().nextInt(birdDocsSnapshot.docs.length)];
       String? imageLink = randomBirdDoc.get('link');
@@ -84,6 +108,8 @@ class _QuizPageState extends State<QuizPage> {
     }
   }
 
+  /// Vérifie si la réponse de l'utilisateur est correcte
+  /// et affiche le feedback approprié.
   void checkAnswer() {
     setState(() {
       isAnswered = true;
@@ -101,11 +127,11 @@ class _QuizPageState extends State<QuizPage> {
   Widget build(BuildContext context) {
     return ResponsiveScaffold(
       body: Container(
-        color: const Color.fromARGB(221, 32, 32, 32),
+        color: const Color.fromARGB(221, 32, 32, 32), // Fond sombre.
         padding: const EdgeInsets.all(20.0),
         child: Center(
           child: isLoading
-              ? const CircularProgressIndicator()
+              ? const CircularProgressIndicator() // Affiche un chargement si les données ne sont pas prêtes.
               : SingleChildScrollView(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -114,7 +140,9 @@ class _QuizPageState extends State<QuizPage> {
                       Text(
                         "Quel est le nom de cet oiseau ?",
                         style: TextStyle(
-                          fontSize: MediaQuery.of(context).size.width < 600 ? 20 : 22,
+                          fontSize: MediaQuery.of(context).size.width < 600
+                              ? 20
+                              : 22,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
@@ -153,6 +181,7 @@ class _QuizPageState extends State<QuizPage> {
                               style: TextStyle(color: Colors.white),
                             ),
                       const SizedBox(height: 20),
+                      // Champ de saisie pour la réponse utilisateur.
                       SizedBox(
                         width: MediaQuery.of(context).size.width * 0.6,
                         child: TextField(
@@ -173,14 +202,16 @@ class _QuizPageState extends State<QuizPage> {
                         ),
                       ),
                       const SizedBox(height: 20),
+                      // Bouton pour valider la réponse.
                       ElevatedButton(
                         onPressed: checkAnswer,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Color.fromARGB(255, 97, 133, 83),
+                          backgroundColor:
+                              const Color.fromARGB(255, 97, 133, 83),
                           foregroundColor: Colors.white,
                         ),
                         child: const Text("Valider la réponse"),
-                    ),
+                      ),
                       if (isAnswered)
                         Padding(
                           padding: const EdgeInsets.only(top: 20),
@@ -194,6 +225,7 @@ class _QuizPageState extends State<QuizPage> {
                           ),
                         ),
                       const SizedBox(height: 20),
+                      // Bouton pour changer d'oiseau.
                       ElevatedButton(
                         onPressed: getRandomBird,
                         child: const Text("Passer à un autre oiseau"),
@@ -208,6 +240,7 @@ class _QuizPageState extends State<QuizPage> {
 
   @override
   void dispose() {
+    // Libère le contrôleur de texte lorsque le widget est supprimé.
     _answerController.dispose();
     super.dispose();
   }
