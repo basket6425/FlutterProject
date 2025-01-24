@@ -29,6 +29,7 @@ Le but étant de prendre connaissance du fonctionnement de Flutter et de son dé
 2. Android Studio ou Visual Studio Code (avec extensions Flutter/Dart).
 3. Un émulateur ou un appareil Android/iOS.
 4. Un serveur Apache (pour déployer la version web si nécessaire).
+5. Télécharger les assets dans le wiki
 
 ### Étapes d'installation
 
@@ -102,13 +103,6 @@ Ajoutez ces lignes dans votre configuration Apache (par exemple, `apache2.conf` 
 
 ---
 
-## Fonctionnalités futures
-
-- **Sauvegarde des photos capturées.**
-- **Améliorations des performances pour les appareils mobiles.**
-- **Intégration avec des bases de données pour des quiz dynamiques.**
-
----
 
 ## Auteur
 
